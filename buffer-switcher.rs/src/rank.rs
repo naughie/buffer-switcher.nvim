@@ -1,8 +1,6 @@
 use crate::buffer_list::{Buffer, BufferId, BufferList};
 use crate::pattern::{Pattern, Target};
 
-use nvim_router::nvim_rs::Value;
-
 use std::cmp::Ordering;
 use std::iter::Rev;
 use std::ops::ControlFlow;
@@ -25,7 +23,7 @@ pub(super) struct Item<'a> {
     pub(super) buf_id: BufferId,
     pub(super) content: &'a Target,
     score: Score,
-    pub(super) metadata: Value,
+    pub(super) metadata: (i64,),
     pub(super) matched: Match,
 }
 
@@ -55,10 +53,10 @@ impl Ord for Item<'_> {
 impl<'a> Item<'a> {
     fn from(buf: &'a Buffer, score: Score, matched: Match) -> Self {
         Self {
-            buf_id: buf.id.clone(),
+            buf_id: buf.id,
             content: &buf.file,
             score,
-            metadata: buf.metadata.clone(),
+            metadata: buf.metadata,
             matched,
         }
     }
