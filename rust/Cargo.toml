@@ -1,0 +1,11 @@
+[package]
+name = "buffer-switcher-rs"
+version = "0.1.0"
+edition = "2024"
+publish = false
+
+[dependencies]
+glocal-states = { git = "https://github.com/naughie/glocal-states.nvim" }
+my-ui = { git = "https://github.com/naughie/my-ui.nvim" }
+nvim-router = "0.3.0"
+tokio = { version = "1", features = ["io-std", "sync"] }

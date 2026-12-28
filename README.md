@@ -5,12 +5,13 @@ Buffer-switcher is a Neovim plugin for the tab-wise version of `:buffer {bufname
 
 # Requirements
 
-- Rust (>= 1.88.0)
+- Neovim 0.13
+- Rust (stable) with Cargo
 
 
 # Install
 
-After `nvim-router` detects that all of dependencies, which are specified in `opts.ns` of `nvim-router` itself, are `setup`'d, then it automatically runs `cargo build --release` and spawns a plugin-client process.
+Once all namespaces in `opts.ns` have registered, `nvim-router.nvim` runs `cargo build --profile nvim-router` and starts the RPC process.
 
 The first build may take a long time.
 
@@ -19,10 +20,9 @@ The first build may take a long time.
 ### Config
 
 ```lua
-{
+return {
     -- Dependencies
-    { "naughie/glocal-states.nvim", lazy = true },
-    { "naughie/my-ui.nvim", lazy = true },
+    { "naughie/my-ui.nvim", lazy = true, opts = {} },
 
     {
         "naughie/nvim-router.nvim",
@@ -30,7 +30,7 @@ The first build may take a long time.
         opts = function(plugin)
             return {
                 plugin_dir = plugin.dir,
-                ns = { "buffer-switcher" },
+                ns = { "my-ui", "buffer-switcher" },
             }
         end,
     },
